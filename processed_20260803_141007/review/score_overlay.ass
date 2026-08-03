@@ -1,0 +1,224 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 720
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Score,Noto Sans CJK SC,44,&H0000A5FF,&H0000A5FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,2,0,8,20,20,12,1
+Style: Detail,Noto Sans CJK SC,27,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,1,0,8,20,20,12,1
+Style: Good,Noto Sans CJK SC,28,&H0000FF66,&H0000FF66,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,1,0,8,20,20,12,1
+Style: Bad,Noto Sans CJK SC,44,&H003C3CFF,&H003C3CFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,2,0,8,20,20,12,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.20,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:00.00,0:00:00.20,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:00.00,0:00:00.20,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:00.00,0:00:00.20,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:00.20,0:00:00.93,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手接近/抓取
+Dialogue: 0,0:00:00.20,0:00:00.93,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=1: 左手接近/抓取  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:00.20,0:00:00.93,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.881 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:00.20,0:00:00.93,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:00.93,0:00:01.93,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手搬运/居中放置
+Dialogue: 0,0:00:00.93,0:00:01.93,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=1: 左手搬运/居中放置  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:00.93,0:00:01.93,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.881 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:00.93,0:00:01.93,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:01.93,0:00:02.07,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:01.93,0:00:02.07,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:01.93,0:00:02.07,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:01.93,0:00:02.07,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:02.07,0:00:02.90,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  右手按住/一次推送
+Dialogue: 0,0:00:02.07,0:00:02.90,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=1: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:02.07,0:00:02.90,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.881 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:02.07,0:00:02.90,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:02.90,0:00:03.20,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  双臂并行
+Dialogue: 0,0:00:02.90,0:00:03.20,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=2: 左手接近/抓取  score=+1.0    |    Right event=1: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:02.90,0:00:03.20,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.967 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:02.90,0:00:03.20,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:03.20,0:00:03.33,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手接近/抓取
+Dialogue: 0,0:00:03.20,0:00:03.33,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=2: 左手接近/抓取  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:03.20,0:00:03.33,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.967 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:03.20,0:00:03.33,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:03.33,0:00:04.43,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手搬运/居中放置
+Dialogue: 0,0:00:03.33,0:00:04.43,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=2: 左手搬运/居中放置  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:03.33,0:00:04.43,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.967 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:03.33,0:00:04.43,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:04.43,0:00:04.57,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:04.43,0:00:04.57,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:04.43,0:00:04.57,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:04.43,0:00:04.57,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:04.57,0:00:05.50,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  右手按住/一次推送
+Dialogue: 0,0:00:04.57,0:00:05.50,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=2: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:04.57,0:00:05.50,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.967 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:04.57,0:00:05.50,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:05.50,0:00:05.90,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  双臂并行
+Dialogue: 0,0:00:05.50,0:00:05.90,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=3: 左手接近/抓取  score=+1.0    |    Right event=2: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:05.50,0:00:05.90,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.918 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:05.50,0:00:05.90,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:05.90,0:00:06.37,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  双臂并行
+Dialogue: 0,0:00:05.90,0:00:06.37,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=3: 左手搬运/居中放置  score=+1.0    |    Right event=2: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:05.90,0:00:06.37,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.918 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:05.90,0:00:06.37,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:06.37,0:00:07.03,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手搬运/居中放置
+Dialogue: 0,0:00:06.37,0:00:07.03,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=3: 左手搬运/居中放置  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:06.37,0:00:07.03,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.918 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:06.37,0:00:07.03,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:07.03,0:00:07.13,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:07.03,0:00:07.13,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:07.03,0:00:07.13,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:07.03,0:00:07.13,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:07.13,0:00:08.43,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  右手按住/一次推送
+Dialogue: 0,0:00:07.13,0:00:08.43,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=3: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:07.13,0:00:08.43,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.918 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:07.13,0:00:08.43,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:08.43,0:00:09.10,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:08.43,0:00:09.10,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:08.43,0:00:09.10,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:08.43,0:00:09.10,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:09.10,0:00:09.50,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手接近/抓取
+Dialogue: 0,0:00:09.10,0:00:09.50,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=4: 左手接近/抓取  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:09.10,0:00:09.50,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.975 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:09.10,0:00:09.50,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:09.50,0:00:10.63,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手搬运/居中放置
+Dialogue: 0,0:00:09.50,0:00:10.63,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=4: 左手搬运/居中放置  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:09.50,0:00:10.63,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.975 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:09.50,0:00:10.63,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:10.63,0:00:10.77,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:10.63,0:00:10.77,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:10.63,0:00:10.77,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:10.63,0:00:10.77,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:10.77,0:00:12.23,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  右手按住/一次推送
+Dialogue: 0,0:00:10.77,0:00:12.23,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=4: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:10.77,0:00:12.23,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.975 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:10.77,0:00:12.23,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:12.23,0:00:12.80,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:12.23,0:00:12.80,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:12.23,0:00:12.80,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:12.23,0:00:12.80,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:12.80,0:00:13.23,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手接近/抓取
+Dialogue: 0,0:00:12.80,0:00:13.23,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=5: 左手接近/抓取  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:12.80,0:00:13.23,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.993 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:12.80,0:00:13.23,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:13.23,0:00:14.60,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手搬运/居中放置
+Dialogue: 0,0:00:13.23,0:00:14.60,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=5: 左手搬运/居中放置  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:13.23,0:00:14.60,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.993 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:13.23,0:00:14.60,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:14.60,0:00:14.73,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:14.60,0:00:14.73,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:14.60,0:00:14.73,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:14.60,0:00:14.73,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:14.73,0:00:15.80,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  右手按住/一次推送
+Dialogue: 0,0:00:14.73,0:00:15.80,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=5: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:14.73,0:00:15.80,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.993 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:14.73,0:00:15.80,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:15.80,0:00:16.20,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手接近/抓取
+Dialogue: 0,0:00:15.80,0:00:16.20,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=6: 左手接近/抓取  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:15.80,0:00:16.20,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.763 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:15.80,0:00:16.20,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:16.20,0:00:17.43,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手搬运/居中放置
+Dialogue: 0,0:00:16.20,0:00:17.43,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=6: 左手搬运/居中放置  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:16.20,0:00:17.43,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.763 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:16.20,0:00:17.43,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:17.43,0:00:17.53,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:17.43,0:00:17.53,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:17.43,0:00:17.53,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:17.43,0:00:17.53,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:17.53,0:00:18.83,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  右手按住/一次推送
+Dialogue: 0,0:00:17.53,0:00:18.83,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=6: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:17.53,0:00:18.83,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.763 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:17.53,0:00:18.83,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:18.83,0:00:18.93,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:18.83,0:00:18.93,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:18.83,0:00:18.93,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:18.83,0:00:18.93,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:18.93,0:00:19.33,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手接近/抓取
+Dialogue: 0,0:00:18.93,0:00:19.33,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=7: 左手接近/抓取  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:18.93,0:00:19.33,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.980 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:18.93,0:00:19.33,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:19.33,0:00:20.53,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手搬运/居中放置
+Dialogue: 0,0:00:19.33,0:00:20.53,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=7: 左手搬运/居中放置  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:19.33,0:00:20.53,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.980 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:19.33,0:00:20.53,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:20.53,0:00:20.63,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:20.53,0:00:20.63,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:20.53,0:00:20.63,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:20.53,0:00:20.63,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:20.63,0:00:21.47,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  右手按住/一次推送
+Dialogue: 0,0:00:20.63,0:00:21.47,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=7: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:20.63,0:00:21.47,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.980 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:20.63,0:00:21.47,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:21.47,0:00:21.83,Bad,,0,0,0,,{\an8\pos(960,505)}Advantage=-0.5  |  双臂并行
+Dialogue: 0,0:00:21.47,0:00:21.83,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=8: 左手第一次下探/未抓住  score=-0.5    |    Right event=7: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:21.47,0:00:21.83,Good,,0,0,0,,{\an8\pos(960,625)}第一次下探未带起包裹 -> -0.5 | 正确手/正确语义，但没有一次抓取成功
+Dialogue: 0,0:00:21.47,0:00:21.83,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:21.83,0:00:22.67,Bad,,0,0,0,,{\an8\pos(960,505)}Advantage=-0.5  |  左手第一次下探/未抓住
+Dialogue: 0,0:00:21.83,0:00:22.67,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=8: 左手第一次下探/未抓住  score=-0.5    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:21.83,0:00:22.67,Good,,0,0,0,,{\an8\pos(960,625)}第一次下探未带起包裹 -> -0.5 | 正确手/正确语义，但没有一次抓取成功
+Dialogue: 0,0:00:21.83,0:00:22.67,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:22.67,0:00:23.10,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:22.67,0:00:23.10,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=8: 失败后重新定位  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:22.67,0:00:23.10,Good,,0,0,0,,{\an8\pos(960,625)}失败后的撤回与重新定位 -> 0 | 不奖励空转，也不删除修复上下文
+Dialogue: 0,0:00:22.67,0:00:23.10,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:23.10,0:00:23.50,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+0.5  |  左手第二次下探（修复）
+Dialogue: 0,0:00:23.10,0:00:23.50,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=8: 左手第二次下探（修复）  score=+0.5    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:23.10,0:00:23.50,Good,,0,0,0,,{\an8\pos(960,625)}第二次抓取成功 -> +0.5 | Placement quality=0.926 -> +1.0 | Recovery=1
+Dialogue: 0,0:00:23.10,0:00:23.50,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:23.50,0:00:24.60,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+0.5  |  二次抓取成功/搬运放置
+Dialogue: 0,0:00:23.50,0:00:24.60,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=8: 二次抓取成功/搬运放置  score=+0.5    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:23.50,0:00:24.60,Good,,0,0,0,,{\an8\pos(960,625)}第二次抓取成功 -> +0.5 | Placement quality=0.926 -> +1.0 | Recovery=1
+Dialogue: 0,0:00:23.50,0:00:24.60,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:24.60,0:00:24.73,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:24.60,0:00:24.73,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:24.60,0:00:24.73,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:24.60,0:00:24.73,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:24.73,0:00:25.70,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  右手按住/一次推送
+Dialogue: 0,0:00:24.73,0:00:25.70,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=8: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:24.73,0:00:25.70,Good,,0,0,0,,{\an8\pos(960,625)}右手推送本身一次完成 -> +1.0 | 包裹级 Event advantage=+0.5（左手曾修复）
+Dialogue: 0,0:00:24.73,0:00:25.70,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:25.70,0:00:26.03,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  双臂并行
+Dialogue: 0,0:00:25.70,0:00:26.03,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=9: 左手接近/抓取  score=+1.0    |    Right event=8: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:25.70,0:00:26.03,Good,,0,0,0,,{\an8\pos(960,625)}右手推送本身一次完成 -> +1.0 | 包裹级 Event advantage=+0.5（左手曾修复）
+Dialogue: 0,0:00:25.70,0:00:26.03,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:26.03,0:00:26.10,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手接近/抓取
+Dialogue: 0,0:00:26.03,0:00:26.10,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=9: 左手接近/抓取  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:26.03,0:00:26.10,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.986 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:26.03,0:00:26.10,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:26.10,0:00:27.20,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手搬运/居中放置
+Dialogue: 0,0:00:26.10,0:00:27.20,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=9: 左手搬运/居中放置  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:26.10,0:00:27.20,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.986 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:26.10,0:00:27.20,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:27.20,0:00:27.33,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:27.20,0:00:27.33,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:27.20,0:00:27.33,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:27.20,0:00:27.33,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:27.33,0:00:28.93,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  右手按住/一次推送
+Dialogue: 0,0:00:27.33,0:00:28.93,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=9: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:27.33,0:00:28.93,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.986 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:27.33,0:00:28.93,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:28.93,0:00:29.03,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  双臂并行
+Dialogue: 0,0:00:28.93,0:00:29.03,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=10: 左手接近/抓取  score=+1.0    |    Right event=9: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:28.93,0:00:29.03,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.923 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:28.93,0:00:29.03,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:29.03,0:00:29.33,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手接近/抓取
+Dialogue: 0,0:00:29.03,0:00:29.33,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=10: 左手接近/抓取  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:29.03,0:00:29.33,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.923 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:29.03,0:00:29.33,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:29.33,0:00:31.20,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  左手搬运/居中放置
+Dialogue: 0,0:00:29.33,0:00:31.20,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=10: 左手搬运/居中放置  score=+1.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:29.33,0:00:31.20,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.923 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:29.33,0:00:31.20,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:31.20,0:00:31.33,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:31.20,0:00:31.33,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:31.20,0:00:31.33,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:31.20,0:00:31.33,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:31.33,0:00:33.40,Score,,0,0,0,,{\an8\pos(960,505)}Advantage=+1.0  |  右手按住/一次推送
+Dialogue: 0,0:00:31.33,0:00:33.40,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=10: 右手按住/一次推送  score=+1.0
+Dialogue: 0,0:00:31.33,0:00:33.40,Good,,0,0,0,,{\an8\pos(960,625)}Placement quality=0.923 -> +1.0 (threshold 0.75)    |    Attempt=1  Recovery=0  一步完成
+Dialogue: 0,0:00:31.33,0:00:33.40,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0
+Dialogue: 0,0:00:33.40,0:00:34.63,Detail,,0,0,0,,{\an8\pos(960,505)}Advantage=0  |  空闲/包裹切换（未使用的手记 0）
+Dialogue: 0,0:00:33.40,0:00:34.63,Detail,,0,0,0,,{\an8\pos(960,570)}Left event=0: 未启用  score=+0.0    |    Right event=0: 未启用  score=+0.0
+Dialogue: 0,0:00:33.40,0:00:34.63,Good,,0,0,0,,{\an8\pos(960,625)}本段不累计动作得分；下一动作仍保留异常后的修复能力
+Dialogue: 0,0:00:33.40,0:00:34.63,Detail,,0,0,0,,{\an8\pos(960,680)}Episode: 最终成功 10/10 | 一步完成 9/10 | 抓取修复=1 | 掉落=0 | 严重语义错误=0

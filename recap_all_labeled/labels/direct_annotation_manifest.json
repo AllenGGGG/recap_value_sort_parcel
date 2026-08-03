@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "annotation_mode": "direct_manual_event_windows",
+  "source_root": "/home/fiveages/data/recap",
+  "excluded_source": "/home/fiveages/data/recap/lerobot_data",
+  "episodes": 6,
+  "frames": 8751,
+  "score_bins": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0
+  ],
+  "prompt_column": "advantage",
+  "join_key": [
+    "episode_index",
+    "frame_index"
+  ],
+  "right_redescent_rule": {
+    "description": "Right hand descends/pushes again after an incomplete first push.",
+    "score": 0.5,
+    "attempt": 2,
+    "is_recovery": 1,
+    "right_redescent": 1,
+    "episodes": [
+      2
+    ],
+    "windows_sec": [
+      [
+        15.6,
+        17.3
+      ],
+      [
+        21.7,
+        23.3
+      ]
+    ]
+  },
+  "files": {
+    "training_data": "data/chunk-000/file-*.parquet (advantage already embedded)",
+    "frame_sidecar": "labels/frame_labels.parquet",
+    "events": "labels/events.csv",
+    "videos": "review/annotated_videos/episode-*_annotated.mp4",
+    "problem_clips": "review/problem_clips/*.mp4"
+  }
+}

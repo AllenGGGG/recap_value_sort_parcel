@@ -1,0 +1,51 @@
+{
+  "source_episode": "20260803_141007_045842",
+  "source_untouched": true,
+  "reviewed_episode_success": true,
+  "frames": 1039,
+  "events": 10,
+  "scoring_range": [
+    -1.0,
+    1.0
+  ],
+  "discrete_advantages": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0
+  ],
+  "placement_rule": "visual placement_quality >= 0.75 -> +1; otherwise successful-but-offset -> +0.5",
+  "failure_rule": "critical semantic/drop -> -1; correct-semantic failed grasp or incomplete first push -> -0.5; reset -> 0; successful second attempt -> +0.5",
+  "frame_rule": "inactive hand score is 0; when both hands are active, frame advantage is min(non-zero hand scores)",
+  "quality_method": {
+    "type": "reviewed image-space target centrality",
+    "camera": "observation.images.base_0_rgb",
+    "target_center_px": [
+      382.0,
+      373.0
+    ],
+    "target_sigma_px": [
+      35.0,
+      30.0
+    ],
+    "note": "Parcel-size-aware visual review was used; absolute joint-pose KNN was rejected for this clip because body pose drift made valid large parcels look like outliers."
+  },
+  "audit": {
+    "one_shot_successes": 9,
+    "repairs": 1,
+    "drops": 0,
+    "placement_half_scores": 0,
+    "event_half_scores": 1,
+    "critical_failures": 0
+  },
+  "join_key": [
+    "episode_index",
+    "frame_index"
+  ],
+  "files": {
+    "frame_labels": "labels/frame_labels.parquet",
+    "event_labels": "labels/events.csv",
+    "annotated_video": "review/scored_three_camera.mp4"
+  }
+}

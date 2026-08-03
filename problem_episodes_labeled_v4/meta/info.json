@@ -1,0 +1,264 @@
+{
+    "codebase_version": "v3.0",
+    "robot_type": "offline_robot",
+    "total_episodes": 6,
+    "total_frames": 8751,
+    "total_tasks": 1,
+    "chunks_size": 1000,
+    "data_files_size_in_mb": 0.001,
+    "video_files_size_in_mb": 0.001,
+    "fps": 30,
+    "splits": {
+        "train": "0:6"
+    },
+    "data_path": "data/chunk-{chunk_index:03d}/file-{file_index:03d}.parquet",
+    "video_path": "videos/{video_key}/chunk-{chunk_index:03d}/file-{file_index:03d}.mp4",
+    "features": {
+        "observation.state": {
+            "dtype": "float32",
+            "shape": [
+                32
+            ],
+            "names": [
+                "body_joint3",
+                "body_joint4",
+                "left_joint1",
+                "left_joint2",
+                "left_joint3",
+                "left_joint4",
+                "left_joint5",
+                "left_joint6",
+                "left_joint7",
+                "right_joint1",
+                "right_joint2",
+                "right_joint3",
+                "right_joint4",
+                "right_joint5",
+                "right_joint6",
+                "right_joint7",
+                "left_hand_thumb_joint1",
+                "left_hand_thumb_joint2",
+                "left_hand_index_joint",
+                "left_hand_middle_joint",
+                "left_hand_ring_joint",
+                "left_hand_pinky_joint",
+                "right_hand_thumb_joint1",
+                "right_hand_thumb_joint2",
+                "right_hand_index_joint",
+                "right_hand_middle_joint",
+                "right_hand_ring_joint",
+                "right_hand_pinky_joint",
+                "pad_0",
+                "pad_1",
+                "pad_2",
+                "pad_3"
+            ]
+        },
+        "action": {
+            "dtype": "float32",
+            "shape": [
+                32
+            ],
+            "names": [
+                "body_joint3",
+                "body_joint4",
+                "left_joint1",
+                "left_joint2",
+                "left_joint3",
+                "left_joint4",
+                "left_joint5",
+                "left_joint6",
+                "left_joint7",
+                "right_joint1",
+                "right_joint2",
+                "right_joint3",
+                "right_joint4",
+                "right_joint5",
+                "right_joint6",
+                "right_joint7",
+                "left_hand_thumb_joint1",
+                "left_hand_thumb_joint2",
+                "left_hand_index_joint",
+                "left_hand_middle_joint",
+                "left_hand_ring_joint",
+                "left_hand_pinky_joint",
+                "right_hand_thumb_joint1",
+                "right_hand_thumb_joint2",
+                "right_hand_index_joint",
+                "right_hand_middle_joint",
+                "right_hand_ring_joint",
+                "right_hand_pinky_joint",
+                "pad_0",
+                "pad_1",
+                "pad_2",
+                "pad_3"
+            ]
+        },
+        "observation.intervention": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ]
+        },
+        "observation.images.base_0_rgb": {
+            "dtype": "video",
+            "shape": [
+                3,
+                480,
+                640
+            ],
+            "names": [
+                "channels",
+                "height",
+                "width"
+            ],
+            "info": {
+                "video.height": 480,
+                "video.width": 640,
+                "video.codec": "h264",
+                "video.pix_fmt": "yuv420p",
+                "video.is_depth_map": false,
+                "video.fps": 30,
+                "video.channels": 3,
+                "has_audio": false
+            }
+        },
+        "observation.images.left_wrist_0_rgb": {
+            "dtype": "video",
+            "shape": [
+                3,
+                480,
+                640
+            ],
+            "names": [
+                "channels",
+                "height",
+                "width"
+            ],
+            "info": {
+                "video.height": 480,
+                "video.width": 640,
+                "video.codec": "h264",
+                "video.pix_fmt": "yuv420p",
+                "video.is_depth_map": false,
+                "video.fps": 30,
+                "video.channels": 3,
+                "has_audio": false
+            }
+        },
+        "observation.images.right_wrist_0_rgb": {
+            "dtype": "video",
+            "shape": [
+                3,
+                480,
+                640
+            ],
+            "names": [
+                "channels",
+                "height",
+                "width"
+            ],
+            "info": {
+                "video.height": 480,
+                "video.width": 640,
+                "video.codec": "h264",
+                "video.pix_fmt": "yuv420p",
+                "video.is_depth_map": false,
+                "video.fps": 30,
+                "video.channels": 3,
+                "has_audio": false
+            }
+        },
+        "timestamp": {
+            "dtype": "float32",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "frame_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "episode_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "task_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "advantage": {
+            "dtype": "float32",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "advantage_score": {
+            "dtype": "float32",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "advantage_valid": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "event_score": {
+            "dtype": "float32",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "event_valid": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "is_recovery": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "failure_type_id": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "label_confidence": {
+            "dtype": "float32",
+            "shape": [
+                1
+            ],
+            "names": null
+        }
+    }
+}
