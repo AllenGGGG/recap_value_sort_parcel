@@ -1,0 +1,360 @@
+{
+  "schema_version": 3,
+  "description": "Traditional binary RECAP: correct actions are 1, including correctly executed recovery actions; only frames where an error or incomplete action occurs are 0.",
+  "score_bins": [
+    0.0,
+    1.0
+  ],
+  "action_horizon_frames": 50,
+  "default_event_score": 1.0,
+  "failure_types": {
+    "0": "none",
+    "1": "grasp_then_drop_or_premature_release",
+    "2": "left_attempt_without_right_press_push",
+    "3": "incomplete_push_requires_retry",
+    "4": "edge_grasp_unstable_or_off_center",
+    "5": "offcenter_grasp_and_incomplete_target_placement",
+    "6": "parcel_falls_without_effective_right_press_push",
+    "7": "multiple_parcels_grasped_in_single_attempt",
+    "9": "post_release_contact_or_entangled_exit",
+    "10": "empty_grasp_no_object_acquired",
+    "11": "human_setup_not_robot_demonstration"
+  },
+  "episodes": {
+    "0": {
+      "source_episode_id": "20260725_162937_433655",
+      "events": [
+        {
+          "id": "ep0_initial_offcenter_grasp_incomplete_placement",
+          "start_sec": 0.0,
+          "end_sec": 6.5,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 5,
+          "confidence": 0.99,
+          "evidence": "The initial parcel is grasped off-center at an edge/fold, carried and placed diagonally, and the subsequent push does not reach the required target position."
+        },
+        {
+          "id": "ep0_edge_grasp_1",
+          "start_sec": 10.9,
+          "end_sec": 11.9,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 4,
+          "confidence": 0.94,
+          "evidence": "Left fingers hold only the parcel edge/seam; grasp is visibly unstable and not centered."
+        },
+        {
+          "id": "ep0_premature_release_drop_1",
+          "start_sec": 11.9,
+          "end_sec": 13.3,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 1,
+          "confidence": 0.97,
+          "evidence": "The edge grasp is lost and the parcel is put down/released before transfer."
+        },
+        {
+          "id": "ep0_regrasp_recovery_1",
+          "start_sec": 13.3,
+          "end_sec": 17.3,
+          "score": 1.0,
+          "valid": true,
+          "is_recovery": true,
+          "failure_type_id": 0,
+          "confidence": 0.96,
+          "evidence": "Regrasp and completed transfer."
+        }
+      ]
+    },
+    "1": {
+      "source_episode_id": "20260725_163040_633466",
+      "events": [
+        {
+          "id": "ep1_missing_right_push_1",
+          "start_sec": 1.5,
+          "end_sec": 4.85,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 2,
+          "confidence": 0.82,
+          "evidence": "Complete left attempt while the right wrist stays outside the parcel workspace."
+        },
+        {
+          "id": "ep1_retry_recovery_1",
+          "start_sec": 4.85,
+          "end_sec": 8.9,
+          "score": 1.0,
+          "valid": true,
+          "is_recovery": true,
+          "failure_type_id": 0,
+          "confidence": 0.88,
+          "evidence": "New acquisition followed by visible right contact and completed push."
+        }
+      ]
+    },
+    "2": {
+      "source_episode_id": "20260725_163133_933798",
+      "events": [
+        {
+          "id": "ep2_gravity_drop_without_effective_push_1",
+          "start_sec": 3.67,
+          "end_sec": 5.37,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 6,
+          "confidence": 0.96,
+          "evidence": "The parcel leaves the table, but the right hand never reaches a stable press/push pose and does not control the parcel across the edge; the terminal fall is gravity-driven."
+        },
+        {
+          "id": "ep2_gravity_drop_without_effective_push_2",
+          "start_sec": 8.67,
+          "end_sec": 10.17,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 6,
+          "confidence": 0.96,
+          "evidence": "A second parcel falls although the right hand is not at the required press/push position and does not maintain controlled contact to the edge."
+        },
+        {
+          "id": "ep2_incomplete_push_1",
+          "start_sec": 13.9,
+          "end_sec": 15.6,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 3,
+          "confidence": 0.92,
+          "evidence": "Correct push semantics but the transfer is incomplete."
+        },
+        {
+          "id": "ep2_push_recovery_1",
+          "start_sec": 15.6,
+          "end_sec": 17.3,
+          "score": 1.0,
+          "valid": true,
+          "is_recovery": true,
+          "failure_type_id": 0,
+          "confidence": 0.92,
+          "evidence": "Corrective continuation completes the transfer."
+        },
+        {
+          "id": "ep2_incomplete_push_2",
+          "start_sec": 19.9,
+          "end_sec": 21.7,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 3,
+          "confidence": 0.91,
+          "evidence": "Second incomplete first push."
+        },
+        {
+          "id": "ep2_push_recovery_2",
+          "start_sec": 21.7,
+          "end_sec": 23.3,
+          "score": 1.0,
+          "valid": true,
+          "is_recovery": true,
+          "failure_type_id": 0,
+          "confidence": 0.91,
+          "evidence": "Follow-up push completes the transfer."
+        }
+      ]
+    },
+    "3": {
+      "source_episode_id": "20260801_152030_399491",
+      "candidate_status": "user_confirmed_and_three_camera_audited",
+      "events": [
+        {
+          "id": "ep3_short_grasp_no_push_1",
+          "start_sec": 7.77,
+          "end_sec": 14.27,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 1,
+          "confidence": 0.84,
+          "evidence": "Left hold is 0.60 s (0.5th reference percentile), right-arm path is 1.8th percentile, and the parcel is handled again immediately afterward."
+        },
+        {
+          "id": "ep3_multi_parcel_grasp_invalid_transfer_1",
+          "start_sec": 14.27,
+          "end_sec": 22.3,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 7,
+          "confidence": 0.98,
+          "evidence": "The left hand lifts more than one white parcel from the pile.  The right hand is absent during the early transfer and later contacts the stacked parcels, so the attempt violates the one-parcel task even though the parcels leave the table."
+        },
+        {
+          "id": "ep3_recovery_1",
+          "start_sec": 22.3,
+          "end_sec": 25.77,
+          "score": 1.0,
+          "valid": true,
+          "is_recovery": true,
+          "failure_type_id": 0,
+          "confidence": 0.95,
+          "evidence": "Correct reset/repositioning after the invalid multi-parcel attempt."
+        },
+        {
+          "id": "ep3_short_grasp_no_push_2",
+          "start_sec": 25.77,
+          "end_sec": 29.27,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 1,
+          "confidence": 0.82,
+          "evidence": "A left-hand parcel attempt has a 0.8th-percentile right-arm path and is followed by another acquisition."
+        },
+        {
+          "id": "ep3_recovery_2",
+          "start_sec": 29.27,
+          "end_sec": 36.57,
+          "score": 1.0,
+          "valid": true,
+          "is_recovery": true,
+          "failure_type_id": 0,
+          "confidence": 0.78,
+          "evidence": "The follow-up acquisition contains the required right-arm transfer motion."
+        }
+      ]
+    },
+    "4": {
+      "source_episode_id": "20260801_152214_699565",
+      "candidate_status": "needs_user_confirmation",
+      "events": [
+        {
+          "id": "ep4_missing_right_push_1",
+          "start_sec": 7.4,
+          "end_sec": 10.7,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 2,
+          "confidence": 0.86,
+          "evidence": "Visible left parcel handling with no right motion peak; right-arm path is at the 1.7th reference percentile."
+        },
+        {
+          "id": "ep4_missing_right_push_2",
+          "start_sec": 24.6,
+          "end_sec": 27.7,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 2,
+          "confidence": 0.84,
+          "evidence": "Second visible left attempt with almost no right-arm task motion."
+        },
+        {
+          "id": "ep4_missing_right_push_3",
+          "start_sec": 38.9,
+          "end_sec": 43.8,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 2,
+          "confidence": 0.8,
+          "evidence": "Long left-hand hold while the right wrist remains outside the parcel workspace; right-arm path is at the 2.2th percentile."
+        }
+      ]
+    },
+    "5": {
+      "source_episode_id": "20260801_152323_533309",
+      "candidate_status": "needs_user_confirmation",
+      "events": [
+        {
+          "id": "ep5_human_setup_not_robot_action",
+          "start_sec": 0.0,
+          "end_sec": 6.5,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 11,
+          "confidence": 0.99,
+          "evidence": "A person is arranging parcels while the robot is not executing the sorting task."
+        },
+        {
+          "id": "ep5_empty_grasp_no_object_acquired_1",
+          "start_sec": 9.13,
+          "end_sec": 10.43,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 10,
+          "confidence": 0.99,
+          "evidence": "The left gripper closes but returns without acquiring or transferring a parcel."
+        },
+        {
+          "id": "ep5_retry_recovery_1",
+          "start_sec": 10.43,
+          "end_sec": 14.73,
+          "score": 1.0,
+          "valid": true,
+          "is_recovery": true,
+          "failure_type_id": 0,
+          "confidence": 0.97,
+          "evidence": "After the empty grasp, the left hand correctly re-descends, acquires one parcel, and transfers it."
+        },
+        {
+          "id": "ep5_post_release_exit_contact_1",
+          "start_sec": 14.73,
+          "end_sec": 15.2,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 9,
+          "confidence": 0.97,
+          "evidence": "After releasing the white parcel, the left hand does not lift clear before withdrawing; it contacts the parcel again and changes its pose."
+        },
+        {
+          "id": "ep5_retry_recovery_1_continued",
+          "start_sec": 15.2,
+          "end_sec": 17.43,
+          "score": 1.0,
+          "valid": true,
+          "is_recovery": true,
+          "failure_type_id": 0,
+          "confidence": 0.92,
+          "evidence": "After the exit-contact error ends, the right hand correctly completes the recovery push."
+        },
+        {
+          "id": "ep5_next_one_shot_cycle_begins",
+          "start_sec": 17.43,
+          "end_sec": 18.63,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 0,
+          "confidence": 0.98,
+          "evidence": "The previous recovery is complete; the left hand starts the next normal one-shot cycle."
+        },
+        {
+          "id": "ep5_entangled_edge_extraction_around_53s",
+          "start_sec": 52.67,
+          "end_sec": 54.4,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 9,
+          "confidence": 0.94,
+          "evidence": "Around 53 s the left gripper pinches and extracts the black parcel through an overlapping edge; the selected parcel remains coupled to the pile instead of being lifted cleanly clear."
+        }
+      ]
+    }
+  },
+  "binary_rule": {
+    "positive": "correct action execution, including correct recovery actions",
+    "negative": "frames where an error or incomplete action actually occurs",
+    "prompt_alignment": "frame-local event label; recovery is not overwritten by the preceding error"
+  }
+}

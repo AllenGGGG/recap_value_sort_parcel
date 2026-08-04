@@ -1,0 +1,51 @@
+{
+  "schema": "LeRobot v3.0 CVT layout plus one int8 advantage column",
+  "semantics": {
+    "1": "correct action, including correct recovery",
+    "0": "actual error"
+  },
+  "recap_data": {
+    "root": "/home/fiveages/data/recap_data",
+    "episodes": 276,
+    "frames": 316561,
+    "advantage_counts": {
+      "0": 0,
+      "1": 316561
+    },
+    "data_columns": [
+      "observation.state",
+      "action",
+      "observation.intervention",
+      "timestamp",
+      "frame_index",
+      "episode_index",
+      "index",
+      "task_index",
+      "advantage"
+    ],
+    "data_parquets": 276,
+    "video_files": 828
+  },
+  "fail_data": {
+    "root": "/home/fiveages/data/fail_data",
+    "episodes": 6,
+    "frames": 8751,
+    "advantage_counts": {
+      "0": 1553,
+      "1": 7198
+    },
+    "data_columns": [
+      "observation.state",
+      "action",
+      "observation.intervention",
+      "timestamp",
+      "frame_index",
+      "episode_index",
+      "index",
+      "task_index",
+      "advantage"
+    ],
+    "data_parquets": 6,
+    "video_files": 18
+  }
+}

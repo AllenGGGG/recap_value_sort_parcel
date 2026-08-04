@@ -1,0 +1,117 @@
+{
+  "episodes": 6,
+  "frames": 8751,
+  "advantage_counts": {
+    "0": 1748,
+    "1": 7003
+  },
+  "recovery_frames": 862,
+  "recovery_frames_labeled_one": 862,
+  "episode_0_initial_error_window_sec": [
+    0.0,
+    6.5
+  ],
+  "episode_0_initial_error_frames_labeled_zero": 195,
+  "audited_windows": {
+    "ep0_initial_offcenter_grasp_incomplete_placement": {
+      "episode_index": 0,
+      "window_sec": [
+        0.0,
+        6.5
+      ],
+      "matched_frames": 195,
+      "advantage": 0
+    },
+    "ep2_gravity_drop_without_effective_push_1": {
+      "episode_index": 2,
+      "window_sec": [
+        3.67,
+        5.37
+      ],
+      "matched_frames": 51,
+      "advantage": 0
+    },
+    "ep2_gravity_drop_without_effective_push_2": {
+      "episode_index": 2,
+      "window_sec": [
+        8.67,
+        10.17
+      ],
+      "matched_frames": 45,
+      "advantage": 0
+    },
+    "ep3_multi_parcel_grasp_invalid_transfer_1": {
+      "episode_index": 3,
+      "window_sec": [
+        14.27,
+        22.3
+      ],
+      "matched_frames": 241,
+      "advantage": 0
+    },
+    "ep5_human_setup_not_robot_action": {
+      "episode_index": 5,
+      "window_sec": [
+        0.0,
+        6.5
+      ],
+      "matched_frames": 195,
+      "advantage": 0
+    },
+    "ep5_empty_grasp_no_object_acquired_1": {
+      "episode_index": 5,
+      "window_sec": [
+        9.13,
+        10.43
+      ],
+      "matched_frames": 39,
+      "advantage": 0
+    },
+    "ep5_retry_recovery_1": {
+      "episode_index": 5,
+      "window_sec": [
+        10.43,
+        14.73
+      ],
+      "matched_frames": 129,
+      "advantage": 1
+    },
+    "ep5_post_release_exit_contact_1": {
+      "episode_index": 5,
+      "window_sec": [
+        14.73,
+        15.2
+      ],
+      "matched_frames": 15,
+      "advantage": 0
+    },
+    "ep5_retry_recovery_1_continued": {
+      "episode_index": 5,
+      "window_sec": [
+        15.2,
+        17.43
+      ],
+      "matched_frames": 66,
+      "advantage": 1
+    },
+    "ep5_next_one_shot_cycle_begins": {
+      "episode_index": 5,
+      "window_sec": [
+        17.43,
+        18.63
+      ],
+      "matched_frames": 36,
+      "advantage": 1
+    },
+    "ep5_entangled_edge_extraction_around_53s": {
+      "episode_index": 5,
+      "window_sec": [
+        52.67,
+        54.4
+      ],
+      "matched_frames": 51,
+      "advantage": 0
+    }
+  },
+  "verified": true
+}

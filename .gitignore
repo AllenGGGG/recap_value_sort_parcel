@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+
+# The -1~1 implementation is a separate Git worktree, not part of this branch.
+/recap_value_model_minus1_1/

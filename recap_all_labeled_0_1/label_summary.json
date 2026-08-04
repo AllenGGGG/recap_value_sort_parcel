@@ -1,0 +1,297 @@
+{
+  "schema_version": 2,
+  "source_dataset": "/home/fiveages/data/recap",
+  "output_dataset": "/home/fiveages/recap_value_model/recap_all_labeled_0_1",
+  "action_horizon_frames": 50,
+  "alignment_rule": "frame-local binary event label; correct recovery frames remain 1",
+  "episodes": [
+    {
+      "episode_index": 0,
+      "source_episode_id": "20260725_162937_433655",
+      "frames": 1086,
+      "prompt_score_counts": {
+        "0": 266,
+        "1": 820
+      },
+      "prompt_invalid_frames": 0,
+      "events": [
+        {
+          "id": "ep0_initial_offcenter_grasp_incomplete_placement",
+          "start_sec": 0.0,
+          "end_sec": 6.5,
+          "matched_frames": 195,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep0_edge_grasp_1",
+          "start_sec": 10.9,
+          "end_sec": 11.9,
+          "matched_frames": 30,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep0_premature_release_drop_1",
+          "start_sec": 11.9,
+          "end_sec": 13.3,
+          "matched_frames": 41,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep0_regrasp_recovery_1",
+          "start_sec": 13.3,
+          "end_sec": 17.3,
+          "matched_frames": 121,
+          "score": 1.0,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "episode_index": 1,
+      "source_episode_id": "20260725_163040_633466",
+      "frames": 940,
+      "prompt_score_counts": {
+        "0": 101,
+        "1": 839
+      },
+      "prompt_invalid_frames": 0,
+      "events": [
+        {
+          "id": "ep1_missing_right_push_1",
+          "start_sec": 1.5,
+          "end_sec": 4.85,
+          "matched_frames": 101,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep1_retry_recovery_1",
+          "start_sec": 4.85,
+          "end_sec": 8.9,
+          "matched_frames": 122,
+          "score": 1.0,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "episode_index": 2,
+      "source_episode_id": "20260725_163133_933798",
+      "frames": 930,
+      "prompt_score_counts": {
+        "0": 199,
+        "1": 731
+      },
+      "prompt_invalid_frames": 0,
+      "events": [
+        {
+          "id": "ep2_gravity_drop_without_effective_push_1",
+          "start_sec": 3.67,
+          "end_sec": 5.37,
+          "matched_frames": 51,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep2_gravity_drop_without_effective_push_2",
+          "start_sec": 8.67,
+          "end_sec": 10.17,
+          "matched_frames": 45,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep2_incomplete_push_1",
+          "start_sec": 13.9,
+          "end_sec": 15.6,
+          "matched_frames": 50,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep2_push_recovery_1",
+          "start_sec": 15.6,
+          "end_sec": 17.3,
+          "matched_frames": 52,
+          "score": 1.0,
+          "valid": true
+        },
+        {
+          "id": "ep2_incomplete_push_2",
+          "start_sec": 19.9,
+          "end_sec": 21.7,
+          "matched_frames": 53,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep2_push_recovery_2",
+          "start_sec": 21.7,
+          "end_sec": 23.3,
+          "matched_frames": 49,
+          "score": 1.0,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "episode_index": 3,
+      "source_episode_id": "20260801_152030_399491",
+      "frames": 2355,
+      "prompt_score_counts": {
+        "0": 541,
+        "1": 1814
+      },
+      "prompt_invalid_frames": 0,
+      "events": [
+        {
+          "id": "ep3_short_grasp_no_push_1",
+          "start_sec": 7.77,
+          "end_sec": 14.27,
+          "matched_frames": 195,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep3_multi_parcel_grasp_invalid_transfer_1",
+          "start_sec": 14.27,
+          "end_sec": 22.3,
+          "matched_frames": 241,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep3_recovery_1",
+          "start_sec": 22.3,
+          "end_sec": 25.77,
+          "matched_frames": 104,
+          "score": 1.0,
+          "valid": true
+        },
+        {
+          "id": "ep3_short_grasp_no_push_2",
+          "start_sec": 25.77,
+          "end_sec": 29.27,
+          "matched_frames": 105,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep3_recovery_2",
+          "start_sec": 29.27,
+          "end_sec": 36.57,
+          "matched_frames": 219,
+          "score": 1.0,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "episode_index": 4,
+      "source_episode_id": "20260801_152214_699565",
+      "frames": 1527,
+      "prompt_score_counts": {
+        "0": 341,
+        "1": 1186
+      },
+      "prompt_invalid_frames": 0,
+      "events": [
+        {
+          "id": "ep4_missing_right_push_1",
+          "start_sec": 7.4,
+          "end_sec": 10.7,
+          "matched_frames": 100,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep4_missing_right_push_2",
+          "start_sec": 24.6,
+          "end_sec": 27.7,
+          "matched_frames": 93,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep4_missing_right_push_3",
+          "start_sec": 38.9,
+          "end_sec": 43.8,
+          "matched_frames": 148,
+          "score": 0.0,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "episode_index": 5,
+      "source_episode_id": "20260801_152323_533309",
+      "frames": 1913,
+      "prompt_score_counts": {
+        "0": 300,
+        "1": 1613
+      },
+      "prompt_invalid_frames": 0,
+      "events": [
+        {
+          "id": "ep5_human_setup_not_robot_action",
+          "start_sec": 0.0,
+          "end_sec": 6.5,
+          "matched_frames": 195,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep5_empty_grasp_no_object_acquired_1",
+          "start_sec": 9.13,
+          "end_sec": 10.43,
+          "matched_frames": 39,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep5_retry_recovery_1",
+          "start_sec": 10.43,
+          "end_sec": 14.73,
+          "matched_frames": 129,
+          "score": 1.0,
+          "valid": true
+        },
+        {
+          "id": "ep5_post_release_exit_contact_1",
+          "start_sec": 14.73,
+          "end_sec": 15.2,
+          "matched_frames": 15,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep5_retry_recovery_1_continued",
+          "start_sec": 15.2,
+          "end_sec": 17.43,
+          "matched_frames": 66,
+          "score": 1.0,
+          "valid": true
+        },
+        {
+          "id": "ep5_next_one_shot_cycle_begins",
+          "start_sec": 17.43,
+          "end_sec": 18.63,
+          "matched_frames": 36,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep5_entangled_edge_extraction_around_53s",
+          "start_sec": 52.67,
+          "end_sec": 54.4,
+          "matched_frames": 51,
+          "score": 0.0,
+          "valid": true
+        }
+      ]
+    }
+  ]
+}
