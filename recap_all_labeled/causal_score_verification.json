@@ -1,0 +1,220 @@
+{
+  "episodes": 6,
+  "frames": 8751,
+  "action_horizon_frames": 50,
+  "event_score_counts": {
+    "-1.0": 1225,
+    "-0.5": 328,
+    "0.0": 104,
+    "0.5": 743,
+    "1.0": 6351
+  },
+  "advantage_counts": {
+    "-1.0": 1710,
+    "-0.5": 425,
+    "0.0": 55,
+    "0.5": 743,
+    "1.0": 5818
+  },
+  "audited_windows": {
+    "ep0_initial_offcenter_grasp_incomplete_placement": {
+      "episode": 0,
+      "window_sec": [
+        0.0,
+        6.5
+      ],
+      "frames": 195,
+      "event_score": -0.5
+    },
+    "ep0_edge_grasp_1": {
+      "episode": 0,
+      "window_sec": [
+        10.9,
+        11.9
+      ],
+      "frames": 30,
+      "event_score": -0.5
+    },
+    "ep0_premature_release_drop_1": {
+      "episode": 0,
+      "window_sec": [
+        11.9,
+        13.3
+      ],
+      "frames": 41,
+      "event_score": -1.0
+    },
+    "ep0_regrasp_recovery_1": {
+      "episode": 0,
+      "window_sec": [
+        13.3,
+        17.3
+      ],
+      "frames": 121,
+      "event_score": 0.5
+    },
+    "ep1_missing_right_push_1": {
+      "episode": 1,
+      "window_sec": [
+        1.5,
+        4.85
+      ],
+      "frames": 101,
+      "event_score": -1.0
+    },
+    "ep1_retry_recovery_1": {
+      "episode": 1,
+      "window_sec": [
+        4.85,
+        8.9
+      ],
+      "frames": 122,
+      "event_score": 0.5
+    },
+    "ep2_gravity_drop_without_effective_push_1": {
+      "episode": 2,
+      "window_sec": [
+        3.67,
+        5.37
+      ],
+      "frames": 51,
+      "event_score": -1.0
+    },
+    "ep2_gravity_drop_without_effective_push_2": {
+      "episode": 2,
+      "window_sec": [
+        8.67,
+        10.17
+      ],
+      "frames": 45,
+      "event_score": -1.0
+    },
+    "ep2_incomplete_push_1": {
+      "episode": 2,
+      "window_sec": [
+        13.9,
+        15.6
+      ],
+      "frames": 50,
+      "event_score": -0.5
+    },
+    "ep2_push_recovery_1": {
+      "episode": 2,
+      "window_sec": [
+        15.6,
+        17.3
+      ],
+      "frames": 52,
+      "event_score": 0.5
+    },
+    "ep2_incomplete_push_2": {
+      "episode": 2,
+      "window_sec": [
+        19.9,
+        21.7
+      ],
+      "frames": 53,
+      "event_score": -0.5
+    },
+    "ep2_push_recovery_2": {
+      "episode": 2,
+      "window_sec": [
+        21.7,
+        23.3
+      ],
+      "frames": 49,
+      "event_score": 0.5
+    },
+    "ep3_short_grasp_no_push_1": {
+      "episode": 3,
+      "window_sec": [
+        7.77,
+        14.27
+      ],
+      "frames": 195,
+      "event_score": -1.0
+    },
+    "ep3_multi_parcel_grasp_invalid_transfer_1": {
+      "episode": 3,
+      "window_sec": [
+        14.27,
+        22.3
+      ],
+      "frames": 241,
+      "event_score": -1.0
+    },
+    "ep3_safe_reset_after_multi_parcel_1": {
+      "episode": 3,
+      "window_sec": [
+        22.3,
+        25.77
+      ],
+      "frames": 104,
+      "event_score": 0.0
+    },
+    "ep3_short_grasp_no_push_2": {
+      "episode": 3,
+      "window_sec": [
+        25.77,
+        29.27
+      ],
+      "frames": 105,
+      "event_score": -1.0
+    },
+    "ep3_recovery_2": {
+      "episode": 3,
+      "window_sec": [
+        29.27,
+        36.57
+      ],
+      "frames": 219,
+      "event_score": 0.5
+    },
+    "ep4_missing_right_push_1": {
+      "episode": 4,
+      "window_sec": [
+        7.4,
+        10.7
+      ],
+      "frames": 100,
+      "event_score": -1.0
+    },
+    "ep4_missing_right_push_2": {
+      "episode": 4,
+      "window_sec": [
+        24.6,
+        27.7
+      ],
+      "frames": 93,
+      "event_score": -1.0
+    },
+    "ep4_missing_right_push_3": {
+      "episode": 4,
+      "window_sec": [
+        38.9,
+        43.8
+      ],
+      "frames": 148,
+      "event_score": -1.0
+    },
+    "ep5_missing_right_push_then_retry_1": {
+      "episode": 5,
+      "window_sec": [
+        9.13,
+        12.63
+      ],
+      "frames": 105,
+      "event_score": -1.0
+    },
+    "ep5_retry_recovery_1": {
+      "episode": 5,
+      "window_sec": [
+        12.63,
+        18.63
+      ],
+      "frames": 180,
+      "event_score": 0.5
+    }
+  },
+  "verified": true
+}

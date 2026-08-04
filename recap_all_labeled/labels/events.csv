@@ -1,19 +1,23 @@
-episode_index,source_episode_id,event_id,start_sec,end_sec,advantage,valid,failure_type_id,confidence,evidence,hand,phase,attempt,recovery,right_redescent
-0,20260725_162937_433655,ep0_edge_grasp_1,10.9,11.9,-0.5,1,4,0.94,Left fingers hold only the parcel edge/seam; grasp is visibly unstable and not centered.,left,left_edge_grasp_unstable,1,0,0
-0,20260725_162937_433655,ep0_premature_release_drop_1,11.9,13.3,-1.0,1,1,0.97,The edge grasp is lost and the parcel is put down/released before transfer.,left,left_grasp_drop_or_premature_release,1,0,0
-0,20260725_162937_433655,ep0_regrasp_recovery_1,13.3,17.3,0.5,1,0,0.96,Regrasp and completed transfer.,bimanual,retry_recovery,2,1,0
-1,20260725_163040_633466,ep1_missing_right_push_1,1.5,4.85,-1.0,1,2,0.82,Complete left attempt while the right wrist stays outside the parcel workspace.,right,right_press_push_missing,1,0,0
-1,20260725_163040_633466,ep1_retry_recovery_1,4.85,8.9,0.5,1,0,0.88,New acquisition followed by visible right contact and completed push.,bimanual,retry_recovery,2,1,0
-2,20260725_163133_933798,ep2_incomplete_push_1,13.9,15.6,-0.5,1,3,0.92,Correct push semantics but the transfer is incomplete.,right,right_first_push_incomplete,1,0,0
-2,20260725_163133_933798,ep2_push_recovery_1,15.6,17.3,0.5,1,0,0.92,Corrective continuation completes the transfer.,right,right_redescent_push_recovery,2,1,1
-2,20260725_163133_933798,ep2_incomplete_push_2,19.9,21.7,-0.5,1,3,0.91,Second incomplete first push.,right,right_first_push_incomplete,1,0,0
-2,20260725_163133_933798,ep2_push_recovery_2,21.7,23.3,0.5,1,0,0.91,Follow-up push completes the transfer.,right,right_redescent_push_recovery,2,1,1
-3,20260801_152030_399491,ep3_short_grasp_no_push_1,7.77,14.27,-1.0,1,1,0.84,"Left hold is 0.60 s (0.5th reference percentile), right-arm path is 1.8th percentile, and the parcel is handled again immediately afterward.",left,left_grasp_drop_or_premature_release,1,0,0
-3,20260801_152030_399491,ep3_recovery_1,14.27,25.77,0.5,1,0,0.78,A new left acquisition is followed by right-arm transfer motion.,bimanual,retry_recovery,2,1,0
-3,20260801_152030_399491,ep3_short_grasp_no_push_2,25.77,29.27,-1.0,1,1,0.82,A left-hand parcel attempt has a 0.8th-percentile right-arm path and is followed by another acquisition.,left,left_grasp_drop_or_premature_release,1,0,0
-3,20260801_152030_399491,ep3_recovery_2,29.27,36.57,0.5,1,0,0.78,The follow-up acquisition contains the required right-arm transfer motion.,bimanual,retry_recovery,2,1,0
-4,20260801_152214_699565,ep4_missing_right_push_1,7.4,10.7,-1.0,1,2,0.86,Visible left parcel handling with no right motion peak; right-arm path is at the 1.7th reference percentile.,right,right_press_push_missing,1,0,0
-4,20260801_152214_699565,ep4_missing_right_push_2,24.6,27.7,-1.0,1,2,0.84,Second visible left attempt with almost no right-arm task motion.,right,right_press_push_missing,1,0,0
-4,20260801_152214_699565,ep4_missing_right_push_3,38.9,43.8,-1.0,1,2,0.8,Long left-hand hold while the right wrist remains outside the parcel workspace; right-arm path is at the 2.2th percentile.,right,right_press_push_missing,1,0,0
-5,20260801_152323_533309,ep5_missing_right_push_then_retry_1,9.13,12.63,-1.0,1,2,0.8,The first post-setup parcel attempt has no right motion peak and a 0.9th-percentile right-arm path.,right,right_press_push_missing,1,0,0
-5,20260801_152323_533309,ep5_retry_recovery_1,12.63,18.63,0.5,1,0,0.76,The following acquisition contains visible right-arm push motion and clears the parcel.,bimanual,retry_recovery,2,1,0
+episode_index,source_episode_id,event_id,start_sec,end_sec,event_score,valid,failure_type_id,confidence,evidence,hand,phase,attempt,recovery,right_redescent
+0,20260725_162937_433655,ep0_initial_offcenter_grasp_incomplete_placement,0.0,6.5,-0.5,1,5,0.99,"The initial parcel is grasped off-center, placed diagonally, and the push does not reach the target.",bimanual,offcenter_grasp_incomplete_placement_and_push,1,0,0
+0,20260725_162937_433655,ep0_edge_grasp_1,10.9,11.9,-0.5,1,4,0.94,Left fingers hold only the parcel edge/seam; the grasp is unstable and off-center.,left,left_edge_grasp_unstable,1,0,0
+0,20260725_162937_433655,ep0_premature_release_drop_1,11.9,13.3,-1.0,1,1,0.97,The edge grasp is lost and the parcel is released before transfer.,left,left_grasp_drop_or_premature_release,1,0,0
+0,20260725_162937_433655,ep0_regrasp_recovery_1,13.3,17.3,0.5,1,0,0.96,Correct regrasp and completed transfer; useful recovery but not one-shot.,bimanual,retry_recovery,2,1,0
+1,20260725_163040_633466,ep1_missing_right_push_1,1.5,4.85,-1.0,1,2,0.95,The left attempt proceeds while the right wrist remains outside the parcel workspace.,right,right_press_push_missing,1,0,0
+1,20260725_163040_633466,ep1_retry_recovery_1,4.85,8.9,0.5,1,0,0.95,A new acquisition obtains right contact and completes the push.,bimanual,retry_recovery,2,1,0
+2,20260725_163133_933798,ep2_gravity_drop_without_effective_push_1,3.67,5.37,-1.0,1,6,0.96,The right hand never forms a stable press/push; the parcel leaves through gravity rather than controlled transfer.,right,right_push_not_in_place_gravity_drop,1,0,0
+2,20260725_163133_933798,ep2_gravity_drop_without_effective_push_2,8.67,10.17,-1.0,1,6,0.96,A second parcel falls without the required right-hand controlled contact to the edge.,right,right_push_not_in_place_gravity_drop,1,0,0
+2,20260725_163133_933798,ep2_incomplete_push_1,13.9,15.6,-0.5,1,3,0.96,"The push semantics are correct, but the first push is incomplete and requires another action.",right,right_first_push_incomplete,1,0,0
+2,20260725_163133_933798,ep2_push_recovery_1,15.6,17.3,0.5,1,0,0.96,The right-hand re-descent correctly completes the transfer.,right,right_redescent_push_recovery,2,1,1
+2,20260725_163133_933798,ep2_incomplete_push_2,19.9,21.7,-0.5,1,3,0.95,The second first-push attempt is incomplete and needs a follow-up push.,right,right_first_push_incomplete,1,0,0
+2,20260725_163133_933798,ep2_push_recovery_2,21.7,23.3,0.5,1,0,0.95,The follow-up right-hand push correctly completes the transfer.,right,right_redescent_push_recovery,2,1,1
+3,20260801_152030_399491,ep3_short_grasp_no_push_1,7.77,14.27,-1.0,1,1,0.94,A short/failed grasp is followed by immediate reacquisition and lacks the required right transfer.,left,left_grasp_drop_or_premature_release,1,0,0
+3,20260801_152030_399491,ep3_multi_parcel_grasp_invalid_transfer_1,14.27,22.3,-1.0,1,7,0.98,The left hand lifts multiple white parcels; the right hand is initially absent and later contacts the stacked parcels.,bimanual,multiple_parcels_grasped_and_invalid_transfer,2,0,0
+3,20260801_152030_399491,ep3_safe_reset_after_multi_parcel_1,22.3,25.77,0.0,1,8,0.95,Safe reset/repositioning after the invalid multi-parcel attempt; no task progress yet.,bimanual,safe_reset_after_invalid_attempt,2,1,0
+3,20260801_152030_399491,ep3_short_grasp_no_push_2,25.77,29.27,-1.0,1,1,0.92,Another parcel attempt has almost no required right-arm transfer and is followed by reacquisition.,left,left_grasp_drop_or_premature_release,1,0,0
+3,20260801_152030_399491,ep3_recovery_2,29.27,36.57,0.5,1,0,0.9,The follow-up single-parcel acquisition contains the required right-arm transfer.,bimanual,retry_recovery,2,1,0
+4,20260801_152214_699565,ep4_missing_right_push_1,7.4,10.7,-1.0,1,2,0.94,Left parcel handling occurs with no effective right press/push.,right,right_press_push_missing,1,0,0
+4,20260801_152214_699565,ep4_missing_right_push_2,24.6,27.7,-1.0,1,2,0.93,A second left attempt has no effective right press/push.,right,right_press_push_missing,1,0,0
+4,20260801_152214_699565,ep4_missing_right_push_3,38.9,43.8,-1.0,1,2,0.92,A long left hold occurs while the right wrist remains outside the parcel workspace.,right,right_press_push_missing,1,0,0
+5,20260801_152323_533309,ep5_missing_right_push_then_retry_1,9.13,12.63,-1.0,1,2,0.93,The first parcel attempt has no effective right press/push.,right,right_press_push_missing,1,0,0
+5,20260801_152323_533309,ep5_retry_recovery_1,12.63,18.63,0.5,1,0,0.92,The following acquisition contains the required right-arm push and clears the parcel.,bimanual,retry_recovery,2,1,0

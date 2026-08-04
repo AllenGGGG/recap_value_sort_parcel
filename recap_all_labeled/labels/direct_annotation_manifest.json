@@ -1,8 +1,6 @@
 {
-  "schema_version": 3,
-  "annotation_mode": "direct_manual_event_windows",
-  "source_root": "/home/fiveages/data/recap",
-  "excluded_source": "/home/fiveages/data/recap/lerobot_data",
+  "schema_version": 5,
+  "annotation_mode": "direct_manual_causal_event_windows_ordinal_recap",
   "episodes": 6,
   "frames": 8751,
   "score_bins": [
@@ -12,36 +10,25 @@
     0.5,
     1.0
   ],
+  "frame_score_column": "event_score",
   "prompt_column": "advantage",
   "join_key": [
     "episode_index",
     "frame_index"
   ],
-  "right_redescent_rule": {
-    "description": "Right hand descends/pushes again after an incomplete first push.",
-    "score": 0.5,
-    "attempt": 2,
-    "is_recovery": 1,
-    "right_redescent": 1,
-    "episodes": [
-      2
-    ],
-    "windows_sec": [
-      [
-        15.6,
-        17.3
-      ],
-      [
-        21.7,
-        23.3
-      ]
-    ]
+  "prompt_alignment": "advantage[t] = min(event_score[t+1:t+51]); event_score is frame-local",
+  "scoring_policy": {
+    "1.0": "single parcel, valid causal contact, one-shot completion, preferred placement quality (q>=0.75)",
+    "0.5": "correct task-completing recovery, or one-shot completion with acceptable non-preferred placement (0.5<=q<0.75)",
+    "0.0": "safe reset/repositioning with no task progress and no harmful action",
+    "-0.5": "correct task semantics but incomplete/low-quality execution that requires a retry",
+    "-1.0": "semantic or causal violation: wrong/missing hand, uncontrolled gravity fall, drop, or multiple parcels",
+    "causal_gate": "terminal outcome never overrides missing controlled contact or the one-parcel constraint"
   },
   "files": {
-    "training_data": "data/chunk-000/file-*.parquet (advantage already embedded)",
+    "training_data": "data/chunk-000/file-*.parquet",
     "frame_sidecar": "labels/frame_labels.parquet",
     "events": "labels/events.csv",
-    "videos": "review/annotated_videos/episode-*_annotated.mp4",
-    "problem_clips": "review/problem_clips/*.mp4"
+    "videos": "review/annotated_videos/episode-*_annotated.mp4"
   }
 }

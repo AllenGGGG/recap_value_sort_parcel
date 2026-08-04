@@ -1,0 +1,41 @@
+{
+  "binary_root": "/home/fiveages/recap_value_model/recap_all_labeled_0_1",
+  "ordinal_root": "/home/fiveages/recap_value_model_minus1_1/recap_all_labeled",
+  "episodes": [
+    2,
+    3
+  ],
+  "aligned_frames": 3285,
+  "interpretation": {
+    "binary": "frame-local: actual error=0; correct action including recovery=1",
+    "ordinal_frame": "current causal action quality in {-1,-0.5,0,+0.5,+1}",
+    "ordinal_prompt": "minimum ordinal frame score in future 50-frame generated action chunk"
+  },
+  "cross_tab": {
+    "binary=0,ordinal_frame=-1.0": 637,
+    "binary=0,ordinal_frame=-0.5": 103,
+    "binary=1,ordinal_frame=+0.0": 104,
+    "binary=1,ordinal_frame=+0.5": 320,
+    "binary=1,ordinal_frame=+1.0": 2121
+  },
+  "by_episode": {
+    "2": {
+      "binary=0,ordinal_frame=-1.0": 96,
+      "binary=0,ordinal_frame=-0.5": 103,
+      "binary=1,ordinal_frame=+0.5": 101,
+      "binary=1,ordinal_frame=+1.0": 630
+    },
+    "3": {
+      "binary=0,ordinal_frame=-1.0": 541,
+      "binary=1,ordinal_frame=+0.0": 104,
+      "binary=1,ordinal_frame=+0.5": 219,
+      "binary=1,ordinal_frame=+1.0": 1491
+    }
+  },
+  "videos": [
+    "/home/fiveages/recap_value_model_minus1_1/recap_all_labeled/review/comparison/episode-002_0_1_vs_minus1_1.mp4",
+    "/home/fiveages/recap_value_model_minus1_1/recap_all_labeled/review/comparison/episode-003_0_1_vs_minus1_1.mp4"
+  ],
+  "combined_video": "/home/fiveages/recap_value_model_minus1_1/recap_all_labeled/review/comparison/episode-002-003_0_1_vs_minus1_1.mp4",
+  "frame_table": "/home/fiveages/recap_value_model_minus1_1/recap_all_labeled/review/comparison/frame_score_comparison.parquet"
+}

@@ -1,16 +1,16 @@
-# RECAP 直接标注输出
+# 因果语义 -1~1 RECAP 标注
 
-来源：`/home/fiveages/data/recap` 中的 6 条 MCAP；`lerobot_data` 已排除，原始文件未修改。
+这是六条问题 LeRobot episode 的五档离散标注版本，原始观测、action 和三个相机视频不变。
 
-- `data/chunk-000/file-*.parquet`：可直接训练的 LeRobot 数据，已嵌入 `advantage`、`event_score`、`is_recovery`、`failure_type_id` 等标签。
-- `labels/frame_labels.parquet`：以 `(episode_index, frame_index)` 为键的扩展标签，额外包含 `hand`、`phase`、`attempt` 和 `right_redescent`。
-- `labels/events.csv`：17 个直接人工事件时间窗。
-- `review/annotated_videos/`：6 条三相机完整标注视频。
-- `review/problem_clips/`：只保留问题与修复片段，便于快速复核。
+- `+1`：单包裹、因果链完整、一次完成且位置优选。
+- `+0.5`：正确完成的修复动作；或一次完成但位置只达到合格区。
+- `0`：安全回位/重置，没有错误，但暂时没有任务进展。
+- `-0.5`：语义流程正确但执行不到位，需要补推或重试。
+- `-1`：语义/因果错误，如漏右手、重力碰巧掉落、掉包或一次抓多个包裹。
 
-评分：一步完成 `+1`；修复成功 `+0.5`；动作未到位 `-0.5`；掉落、漏掉必要右手动作等严重错误 `-1`。
+`event_score` 是当前帧动作分数。`advantage` 是从当前观测将要生成的未来 50 帧 action chunk 的最低分，即
+`min(event_score[t+1:t+51])`，用于 Prompt。这样正确修复本身保持正分，但包含错误动作的 chunk 不会被伪装成高质量。
 
-Episode 2 的两次右手再次下探/补推已显式标记：
+位置质量先通过任务完成和因果门控，再离散化：`q>=0.75` 给 `+1`，`0.5<=q<0.75` 给 `+0.5`；如果未完成并需要重试则给 `-0.5`。任何多包裹或无有效接触的重力掉落直接给 `-1`，不看终局是否碰巧成功。
 
-- `15.60–17.30s`：`attempt=2, is_recovery=1, right_redescent=1, advantage=+0.5`
-- `21.70–23.30s`：`attempt=2, is_recovery=1, right_redescent=1, advantage=+0.5`
+训练读取 `data/chunk-000/file-*.parquet` 的 `advantage`；逐帧审计读取 `event_score`。视频在 `review/annotated_videos/`。

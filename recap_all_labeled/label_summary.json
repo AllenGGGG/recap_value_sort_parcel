@@ -1,9 +1,9 @@
 {
-  "schema_version": 1,
-  "source_dataset": "/home/fiveages/recap_value_model/pilot/mcap_errors_all_lerobot_v2",
-  "output_dataset": "/home/fiveages/recap_value_model/pilot/problem_episodes_labeled_v4",
+  "schema_version": 2,
+  "source_dataset": "/home/fiveages/data/recap",
+  "output_dataset": "/home/fiveages/recap_value_model_minus1_1/recap_all_labeled",
   "action_horizon_frames": 50,
-  "alignment_rule": "minimum event_score in current-and-next 49 frames (50-frame action horizon)",
+  "alignment_rule": "minimum frame-local event score in future 50-frame action chunk (t+1..t+50)",
   "episodes": [
     {
       "episode_index": 0,
@@ -11,12 +11,20 @@
       "frames": 1086,
       "prompt_score_counts": {
         "-1.0": 90,
-        "-0.5": 30,
+        "-0.5": 224,
+        "0.0": 0,
         "0.5": 121,
-        "1.0": 845
+        "1.0": 651
       },
-      "prompt_invalid_frames": 0,
       "events": [
+        {
+          "id": "ep0_initial_offcenter_grasp_incomplete_placement",
+          "start_sec": 0.0,
+          "end_sec": 6.5,
+          "matched_frames": 195,
+          "score": -0.5,
+          "valid": true
+        },
         {
           "id": "ep0_edge_grasp_1",
           "start_sec": 10.9,
@@ -48,11 +56,12 @@
       "source_episode_id": "20260725_163040_633466",
       "frames": 940,
       "prompt_score_counts": {
-        "-1.0": 146,
+        "-1.0": 145,
+        "-0.5": 0,
+        "0.0": 0,
         "0.5": 122,
-        "1.0": 672
+        "1.0": 673
       },
-      "prompt_invalid_frames": 0,
       "events": [
         {
           "id": "ep1_missing_right_push_1",
@@ -77,12 +86,29 @@
       "source_episode_id": "20260725_163133_933798",
       "frames": 930,
       "prompt_score_counts": {
+        "-1.0": 194,
         "-0.5": 201,
+        "0.0": 0,
         "0.5": 101,
-        "1.0": 628
+        "1.0": 434
       },
-      "prompt_invalid_frames": 0,
       "events": [
+        {
+          "id": "ep2_gravity_drop_without_effective_push_1",
+          "start_sec": 3.67,
+          "end_sec": 5.37,
+          "matched_frames": 51,
+          "score": -1.0,
+          "valid": true
+        },
+        {
+          "id": "ep2_gravity_drop_without_effective_push_2",
+          "start_sec": 8.67,
+          "end_sec": 10.17,
+          "matched_frames": 45,
+          "score": -1.0,
+          "valid": true
+        },
         {
           "id": "ep2_incomplete_push_1",
           "start_sec": 13.9,
@@ -122,11 +148,12 @@
       "source_episode_id": "20260801_152030_399491",
       "frames": 2355,
       "prompt_score_counts": {
-        "-1.0": 398,
-        "0.5": 515,
+        "-1.0": 639,
+        "-0.5": 0,
+        "0.0": 55,
+        "0.5": 219,
         "1.0": 1442
       },
-      "prompt_invalid_frames": 0,
       "events": [
         {
           "id": "ep3_short_grasp_no_push_1",
@@ -137,11 +164,19 @@
           "valid": true
         },
         {
-          "id": "ep3_recovery_1",
+          "id": "ep3_multi_parcel_grasp_invalid_transfer_1",
           "start_sec": 14.27,
+          "end_sec": 22.3,
+          "matched_frames": 241,
+          "score": -1.0,
+          "valid": true
+        },
+        {
+          "id": "ep3_safe_reset_after_multi_parcel_1",
+          "start_sec": 22.3,
           "end_sec": 25.77,
-          "matched_frames": 345,
-          "score": 0.5,
+          "matched_frames": 104,
+          "score": 0.0,
           "valid": true
         },
         {
@@ -168,9 +203,11 @@
       "frames": 1527,
       "prompt_score_counts": {
         "-1.0": 488,
+        "-0.5": 0,
+        "0.0": 0,
+        "0.5": 0,
         "1.0": 1039
       },
-      "prompt_invalid_frames": 0,
       "events": [
         {
           "id": "ep4_missing_right_push_1",
@@ -204,10 +241,11 @@
       "frames": 1913,
       "prompt_score_counts": {
         "-1.0": 154,
+        "-0.5": 0,
+        "0.0": 0,
         "0.5": 180,
         "1.0": 1579
       },
-      "prompt_invalid_frames": 0,
       "events": [
         {
           "id": "ep5_missing_right_push_then_retry_1",
