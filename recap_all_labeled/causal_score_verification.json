@@ -3,18 +3,18 @@
   "frames": 8751,
   "action_horizon_frames": 50,
   "event_score_counts": {
-    "-1.0": 1225,
-    "-0.5": 328,
-    "0.0": 104,
-    "0.5": 743,
-    "1.0": 6351
+    "-1.0": 1120,
+    "-0.5": 433,
+    "0.0": 299,
+    "0.5": 758,
+    "1.0": 6141
   },
   "advantage_counts": {
-    "-1.0": 1710,
-    "-0.5": 425,
-    "0.0": 55,
-    "0.5": 743,
-    "1.0": 5818
+    "-1.0": 1556,
+    "-0.5": 677,
+    "0.0": 249,
+    "0.5": 709,
+    "1.0": 5560
   },
   "audited_windows": {
     "ep0_initial_offcenter_grasp_incomplete_placement": {
@@ -197,23 +197,59 @@
       "frames": 148,
       "event_score": -1.0
     },
-    "ep5_missing_right_push_then_retry_1": {
+    "ep5_human_setup_not_robot_action": {
+      "episode": 5,
+      "window_sec": [
+        0.0,
+        6.5
+      ],
+      "frames": 195,
+      "event_score": 0.0
+    },
+    "ep5_empty_grasp_no_object_acquired_1": {
       "episode": 5,
       "window_sec": [
         9.13,
-        12.63
+        10.43
       ],
-      "frames": 105,
-      "event_score": -1.0
+      "frames": 39,
+      "event_score": -0.5
     },
     "ep5_retry_recovery_1": {
       "episode": 5,
       "window_sec": [
-        12.63,
-        18.63
+        10.43,
+        14.73
       ],
-      "frames": 180,
+      "frames": 129,
       "event_score": 0.5
+    },
+    "ep5_post_release_exit_contact_1": {
+      "episode": 5,
+      "window_sec": [
+        14.73,
+        15.2
+      ],
+      "frames": 15,
+      "event_score": -0.5
+    },
+    "ep5_retry_recovery_1_continued": {
+      "episode": 5,
+      "window_sec": [
+        15.2,
+        17.43
+      ],
+      "frames": 66,
+      "event_score": 0.5
+    },
+    "ep5_entangled_edge_extraction_around_53s": {
+      "episode": 5,
+      "window_sec": [
+        52.67,
+        54.4
+      ],
+      "frames": 51,
+      "event_score": -0.5
     }
   },
   "verified": true

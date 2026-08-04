@@ -24,7 +24,7 @@ def parse_args() -> argparse.Namespace:
         default=Path("/home/fiveages/recap_value_model/recap_all_labeled_0_1"),
     )
     parser.add_argument("--ordinal-root", type=Path, default=HERE)
-    parser.add_argument("--episodes", type=int, nargs="+", default=[2, 3])
+    parser.add_argument("--episodes", type=int, nargs="+", default=[2, 3, 5])
     parser.add_argument("--output", type=Path, default=HERE / "review/comparison")
     return parser.parse_args()
 
@@ -114,8 +114,12 @@ def main() -> None:
     table = pa.Table.from_pylist(rows)
     pq.write_table(table, output / "frame_score_comparison.parquet")
     videos = [render_pair(binary_root, ordinal_root, output, episode) for episode in args.episodes]
-    combined = output / "episode-002-003_0_1_vs_minus1_1.mp4"
-    concatenate(videos, combined)
+    if len(videos) == 1:
+        combined = videos[0]
+    else:
+        episode_tag = "-".join(f"{episode:03d}" for episode in args.episodes)
+        combined = output / f"episode-{episode_tag}_0_1_vs_minus1_1.mp4"
+        concatenate(videos, combined)
 
     report = {
         "binary_root": str(binary_root),

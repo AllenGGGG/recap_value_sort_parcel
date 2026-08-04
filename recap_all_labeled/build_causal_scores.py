@@ -50,6 +50,9 @@ FAILURE_TYPES = {
     "6": "parcel_falls_without_effective_right_press_push",
     "7": "multiple_parcels_grasped_in_single_attempt",
     "8": "safe_reset_without_task_progress",
+    "9": "post_release_contact_or_entangled_exit",
+    "10": "empty_grasp_no_object_acquired",
+    "11": "human_setup_not_robot_demonstration",
 }
 
 
@@ -207,14 +210,34 @@ EPISODES = {
         "source_episode_id": "20260801_152323_533309",
         "events": [
             event(
-                "ep5_missing_right_push_then_retry_1", 9.13, 12.63, -1.0, 2, 0.93,
-                "The first parcel attempt has no effective right press/push.",
-                "right", "right_press_push_missing",
+                "ep5_human_setup_not_robot_action", 0.0, 6.50, 0.0, 11, 0.99,
+                "A person arranges parcels while the robot is not executing the sorting task.",
+                "none", "human_setup_not_robot_demonstration", attempt=0,
             ),
             event(
-                "ep5_retry_recovery_1", 12.63, 18.63, 0.5, 0, 0.92,
-                "The following acquisition contains the required right-arm push and clears the parcel.",
-                "bimanual", "retry_recovery", attempt=2, recovery=True,
+                "ep5_empty_grasp_no_object_acquired_1", 9.13, 10.43, -0.5, 10, 0.99,
+                "The left gripper closes but returns without acquiring or transferring a parcel.",
+                "left", "left_empty_grasp_no_object_acquired",
+            ),
+            event(
+                "ep5_retry_recovery_1", 10.43, 14.73, 0.5, 0, 0.97,
+                "The left hand correctly re-descends, acquires one parcel, and transfers it after the empty grasp.",
+                "left", "empty_grasp_recovery_reapproach_and_transfer", attempt=2, recovery=True,
+            ),
+            event(
+                "ep5_post_release_exit_contact_1", 14.73, 15.20, -0.5, 9, 0.97,
+                "After release, the left hand fails to lift clear, contacts the parcel again, and changes its pose.",
+                "left", "post_release_exit_contact_changes_parcel_pose", attempt=2,
+            ),
+            event(
+                "ep5_retry_recovery_1_continued", 15.20, 17.43, 0.5, 0, 0.92,
+                "The right hand correctly completes the recovery push after the exit-contact error ends.",
+                "right", "retry_recovery_continued", attempt=2, recovery=True,
+            ),
+            event(
+                "ep5_entangled_edge_extraction_around_53s", 52.67, 54.40, -0.5, 9, 0.94,
+                "The left gripper extracts the black parcel through an overlapping edge and does not cleanly disengage it from the pile.",
+                "left", "entangled_edge_extraction_not_cleanly_disengaged",
             ),
         ],
     },
@@ -490,6 +513,10 @@ def write_readme() -> None:
 `min(event_score[t+1:t+51])`，用于 Prompt。这样正确修复本身保持正分，但包含错误动作的 chunk 不会被伪装成高质量。
 
 位置质量先通过任务完成和因果门控，再离散化：`q>=0.75` 给 `+1`，`0.5<=q<0.75` 给 `+0.5`；如果未完成并需要重试则给 `-0.5`。任何多包裹或无有效接触的重力掉落直接给 `-1`，不看终局是否碰巧成功。
+
+释放/撤离同样属于动作：没有及时抬离、再次碰撞目标，或从包裹堆抽取时发生挂带，二值版为 `0`；
+五档版在语义仍正确且未造成掉落/多件抓取时为 `-0.5`。空抓为 `-0.5`，后续正确重新下探为 `+0.5`。
+人工布置而机器人未执行任务的帧为 `0`，不能作为高质量机器人示范。
 
 训练读取 `data/chunk-000/file-*.parquet` 的 `advantage`；逐帧审计读取 `event_score`。视频在 `review/annotated_videos/`。
 """, encoding="utf-8")

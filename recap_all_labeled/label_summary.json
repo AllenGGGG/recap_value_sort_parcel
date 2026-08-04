@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source_dataset": "/home/fiveages/data/recap",
-  "output_dataset": "/home/fiveages/recap_value_model_minus1_1/recap_all_labeled",
+  "output_dataset": "/home/fiveages/recap_value_model/recap_value_model_minus1_1/recap_all_labeled",
   "action_horizon_frames": 50,
   "alignment_rule": "minimum frame-local event score in future 50-frame action chunk (t+1..t+50)",
   "episodes": [
@@ -240,27 +240,59 @@
       "source_episode_id": "20260801_152323_533309",
       "frames": 1913,
       "prompt_score_counts": {
-        "-1.0": 154,
-        "-0.5": 0,
-        "0.0": 0,
-        "0.5": 180,
-        "1.0": 1579
+        "-1.0": 0,
+        "-0.5": 252,
+        "0.0": 194,
+        "0.5": 146,
+        "1.0": 1321
       },
       "events": [
         {
-          "id": "ep5_missing_right_push_then_retry_1",
+          "id": "ep5_human_setup_not_robot_action",
+          "start_sec": 0.0,
+          "end_sec": 6.5,
+          "matched_frames": 195,
+          "score": 0.0,
+          "valid": true
+        },
+        {
+          "id": "ep5_empty_grasp_no_object_acquired_1",
           "start_sec": 9.13,
-          "end_sec": 12.63,
-          "matched_frames": 105,
-          "score": -1.0,
+          "end_sec": 10.43,
+          "matched_frames": 39,
+          "score": -0.5,
           "valid": true
         },
         {
           "id": "ep5_retry_recovery_1",
-          "start_sec": 12.63,
-          "end_sec": 18.63,
-          "matched_frames": 180,
+          "start_sec": 10.43,
+          "end_sec": 14.73,
+          "matched_frames": 129,
           "score": 0.5,
+          "valid": true
+        },
+        {
+          "id": "ep5_post_release_exit_contact_1",
+          "start_sec": 14.73,
+          "end_sec": 15.2,
+          "matched_frames": 15,
+          "score": -0.5,
+          "valid": true
+        },
+        {
+          "id": "ep5_retry_recovery_1_continued",
+          "start_sec": 15.2,
+          "end_sec": 17.43,
+          "matched_frames": 66,
+          "score": 0.5,
+          "valid": true
+        },
+        {
+          "id": "ep5_entangled_edge_extraction_around_53s",
+          "start_sec": 52.67,
+          "end_sec": 54.4,
+          "matched_frames": 51,
+          "score": -0.5,
           "valid": true
         }
       ]
