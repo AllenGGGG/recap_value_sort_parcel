@@ -3,8 +3,8 @@
   "annotation_mode": "direct_manual_event_windows_binary_recap",
   "source_root": "/home/fiveages/data/recap",
   "excluded_source": "/home/fiveages/data/recap/lerobot_data",
-  "episodes": 6,
-  "frames": 8751,
+  "episodes": 10,
+  "frames": 13394,
   "score_bins": [
     0.0,
     1.0

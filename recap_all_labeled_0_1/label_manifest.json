@@ -331,7 +331,7 @@
           "id": "ep5_next_one_shot_cycle_begins",
           "start_sec": 17.43,
           "end_sec": 18.63,
-          "score": 0.0,
+          "score": 1.0,
           "valid": true,
           "is_recovery": false,
           "failure_type_id": 0,
@@ -348,6 +348,73 @@
           "failure_type_id": 9,
           "confidence": 0.94,
           "evidence": "Around 53 s the left gripper pinches and extracts the black parcel through an overlapping edge; the selected parcel remains coupled to the pile instead of being lifted cleanly clear."
+        }
+      ]
+    },
+    "6": {
+      "source_episode_id": "20260803_141007_045842",
+      "candidate_status": "three_camera_and_joint_trajectory_audited",
+      "events": [
+        {
+          "id": "ep6_empty_grasp_first_attempt_1",
+          "start_sec": 21.45,
+          "end_sec": 22.65,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 10,
+          "confidence": 0.99,
+          "evidence": "The first left-hand descent returns without acquiring a parcel."
+        },
+        {
+          "id": "ep6_empty_grasp_recovery_1",
+          "start_sec": 22.65,
+          "end_sec": 26.0,
+          "score": 1.0,
+          "valid": true,
+          "is_recovery": true,
+          "failure_type_id": 0,
+          "confidence": 0.98,
+          "evidence": "The left hand repositions, re-descends, acquires one parcel, and the right hand completes the push."
+        }
+      ]
+    },
+    "7": {
+      "source_episode_id": "20260803_171756_767287",
+      "candidate_status": "three_camera_and_joint_trajectory_audited",
+      "events": [
+        {
+          "id": "ep7_no_right_contact_gravity_slide_1",
+          "start_sec": 29.17,
+          "end_sec": 30.1,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 6,
+          "confidence": 0.98,
+          "evidence": "After release, the right wrist remains outside the parcel workspace and the black parcel slides off without a controlled press/push."
+        }
+      ]
+    },
+    "8": {
+      "source_episode_id": "20260804_114502_714806",
+      "candidate_status": "three_camera_and_joint_trajectory_audited",
+      "events": []
+    },
+    "9": {
+      "source_episode_id": "20260804_115330_347984",
+      "candidate_status": "three_camera_and_joint_trajectory_audited",
+      "events": [
+        {
+          "id": "ep9_no_right_contact_gravity_slide_1",
+          "start_sec": 37.47,
+          "end_sec": 38.5,
+          "score": 0.0,
+          "valid": true,
+          "is_recovery": false,
+          "failure_type_id": 6,
+          "confidence": 0.98,
+          "evidence": "The white parcel leaves the placement surface while the right hand never establishes contact; terminal motion is gravity-driven."
         }
       ]
     }

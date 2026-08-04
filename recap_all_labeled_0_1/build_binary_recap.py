@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import shutil
 import subprocess
 import tempfile
 from collections import Counter
@@ -239,6 +240,74 @@ AUDIT_OVERRIDES = (
         "attempt": 1,
         "right_redescent": 0,
     },
+    {
+        "episode_index": 6,
+        "source_episode_id": "20260803_141007_045842",
+        "id": "ep6_empty_grasp_first_attempt_1",
+        "start_sec": 21.45,
+        "end_sec": 22.65,
+        "score": 0.0,
+        "valid": True,
+        "is_recovery": False,
+        "failure_type_id": 10,
+        "confidence": 0.99,
+        "evidence": "The first left-hand descent returns without acquiring a parcel.",
+        "hand": "left",
+        "phase": "left_empty_grasp_no_object_acquired",
+        "attempt": 1,
+        "right_redescent": 0,
+    },
+    {
+        "episode_index": 6,
+        "source_episode_id": "20260803_141007_045842",
+        "id": "ep6_empty_grasp_recovery_1",
+        "start_sec": 22.65,
+        "end_sec": 26.00,
+        "score": 1.0,
+        "valid": True,
+        "is_recovery": True,
+        "failure_type_id": 0,
+        "confidence": 0.98,
+        "evidence": "The left hand repositions, re-descends, acquires one parcel, and the right hand completes the push.",
+        "hand": "bimanual",
+        "phase": "correct_regrasp_and_push_recovery",
+        "attempt": 2,
+        "right_redescent": 0,
+    },
+    {
+        "episode_index": 7,
+        "source_episode_id": "20260803_171756_767287",
+        "id": "ep7_no_right_contact_gravity_slide_1",
+        "start_sec": 29.17,
+        "end_sec": 30.10,
+        "score": 0.0,
+        "valid": True,
+        "is_recovery": False,
+        "failure_type_id": 6,
+        "confidence": 0.98,
+        "evidence": "After release, the right wrist remains outside the parcel workspace and the black parcel slides off without a controlled press/push.",
+        "hand": "right",
+        "phase": "right_push_absent_gravity_slide",
+        "attempt": 1,
+        "right_redescent": 0,
+    },
+    {
+        "episode_index": 9,
+        "source_episode_id": "20260804_115330_347984",
+        "id": "ep9_no_right_contact_gravity_slide_1",
+        "start_sec": 37.47,
+        "end_sec": 38.50,
+        "score": 0.0,
+        "valid": True,
+        "is_recovery": False,
+        "failure_type_id": 6,
+        "confidence": 0.98,
+        "evidence": "The white parcel leaves the placement surface while the right hand never establishes contact; terminal motion is gravity-driven.",
+        "hand": "right",
+        "phase": "right_push_absent_gravity_slide",
+        "attempt": 1,
+        "right_redescent": 0,
+    },
 )
 
 # IDs from the earlier coarse audit that are replaced by more precise events.
@@ -294,6 +363,124 @@ def stats(values: np.ndarray) -> dict[str, list[float | int]]:
         "q90": [float(np.quantile(values, 0.90))],
         "q99": [float(np.quantile(values, 0.99))],
     }
+
+
+def import_missing_episodes(source_root: Path) -> None:
+    """Append converted episodes that are absent from the checked-in labeled dataset."""
+    source_data = source_root / "data/chunk-000"
+    source_paths = sorted(source_data.glob("file-*.parquet"))
+    existing_paths = sorted(DATA_DIR.glob("file-*.parquet"))
+    if len(source_paths) <= len(existing_paths):
+        return
+    if len(existing_paths) != 6 or len(source_paths) != 10:
+        raise RuntimeError(
+            f"expected the audited 6-episode base and 10-episode source, got {len(existing_paths)} and {len(source_paths)}"
+        )
+
+    template = pq.read_table(existing_paths[0])
+    defaults = {
+        "advantage": 1.0,
+        "advantage_score": 1.0,
+        "advantage_valid": 1,
+        "event_score": 1.0,
+        "event_valid": 1,
+        "is_recovery": 0,
+        "failure_type_id": 0,
+        "label_confidence": 1.0,
+    }
+    for episode in range(len(existing_paths), len(source_paths)):
+        source = pq.read_table(source_paths[episode])
+        arrays = []
+        for field in template.schema:
+            if field.name in source.column_names:
+                arrays.append(pa.array(source[field.name].to_pylist(), type=field.type))
+            else:
+                arrays.append(pa.array([defaults[field.name]] * source.num_rows, type=field.type))
+        pq.write_table(pa.Table.from_arrays(arrays, schema=template.schema), DATA_DIR / f"file-{episode:03d}.parquet")
+
+    cameras = (
+        "observation.images.base_0_rgb",
+        "observation.images.left_wrist_0_rgb",
+        "observation.images.right_wrist_0_rgb",
+    )
+    for camera in cameras:
+        source_dir = source_root / f"videos/{camera}/chunk-000"
+        target_dir = ROOT / f"videos/{camera}/chunk-000"
+        target_dir.mkdir(parents=True, exist_ok=True)
+        for episode in range(len(existing_paths), len(source_paths)):
+            shutil.copy2(source_dir / f"file-{episode:03d}.mp4", target_dir / f"file-{episode:03d}.mp4")
+
+    sidecar_path = ROOT / "labels/frame_labels.parquet"
+    sidecar = pq.read_table(sidecar_path)
+    new_rows = []
+    for episode in range(len(existing_paths), len(source_paths)):
+        table = pq.read_table(DATA_DIR / f"file-{episode:03d}.parquet")
+        for frame_index, timestamp in zip(table["frame_index"].to_pylist(), table["timestamp"].to_pylist()):
+            new_rows.append(
+                {
+                    "episode_index": episode,
+                    "frame_index": frame_index,
+                    "timestamp": timestamp,
+                    "advantage": 1.0,
+                    "advantage_valid": 1,
+                    "event_score": 1.0,
+                    "event_valid": 1,
+                    "is_recovery": 0,
+                    "failure_type_id": 0,
+                    "label_confidence": 1.0,
+                    "event_id": "",
+                    "hand": "",
+                    "phase": "normal_one_shot_action",
+                    "attempt": 1,
+                    "right_redescent": 0,
+                }
+            )
+    sidecar = pa.concat_tables([sidecar, pa.Table.from_pylist(new_rows, schema=sidecar.schema)])
+    pq.write_table(sidecar, sidecar_path)
+
+    source_info = json.loads((source_root / "meta/info.json").read_text(encoding="utf-8"))
+    current_info = json.loads((ROOT / "meta/info.json").read_text(encoding="utf-8"))
+    for name in LABEL_COLUMNS:
+        source_info["features"][name] = current_info["features"][name]
+    (ROOT / "meta/info.json").write_text(json.dumps(source_info, ensure_ascii=False, indent=4), encoding="utf-8")
+    shutil.copy2(source_root / "meta/tasks.parquet", ROOT / "meta/tasks.parquet")
+    shutil.copy2(source_root / "meta/stats.json", ROOT / "meta/stats.json")
+    shutil.copy2(source_root / "conversion_quality_report.json", ROOT / "conversion_quality_report.json")
+
+    source_episodes = pq.read_table(source_root / "meta/episodes/chunk-000/file-000.parquet")
+    current_episodes = pq.read_table(EPISODE_META)
+    for field in current_episodes.schema:
+        if field.name not in source_episodes.column_names:
+            source_episodes = source_episodes.append_column(field, pa.nulls(source_episodes.num_rows, type=field.type))
+    pq.write_table(source_episodes, EPISODE_META)
+
+    source_ids = (
+        "20260803_141007_045842",
+        "20260803_171756_767287",
+        "20260804_114502_714806",
+        "20260804_115330_347984",
+    )
+    manifest_path = ROOT / "label_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for episode, source_id in enumerate(source_ids, start=6):
+        manifest["episodes"][str(episode)] = {
+            "source_episode_id": source_id,
+            "candidate_status": "three_camera_and_joint_trajectory_audited",
+            "events": [],
+        }
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    summary_path = ROOT / "label_summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    for episode, source_id in enumerate(source_ids, start=6):
+        summary["episodes"].append({"episode_index": episode, "source_episode_id": source_id, "events": []})
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    direct_path = ROOT / "labels/direct_annotation_manifest.json"
+    direct = json.loads(direct_path.read_text(encoding="utf-8"))
+    direct["episodes"] = len(source_paths)
+    direct["frames"] = sum(pq.read_metadata(path).num_rows for path in source_paths)
+    direct_path.write_text(json.dumps(direct, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def event_mask(episodes: np.ndarray, timestamps: np.ndarray, event: dict) -> np.ndarray:
@@ -453,9 +640,6 @@ def rewrite_manifests(tables: list[pa.Table]) -> None:
         )
         revised_events.sort(key=lambda event: float(event["start_sec"]))
         episode["events"] = revised_events
-    for episode in manifest["episodes"].values():
-        for event in episode.get("events", []):
-            event["score"] = 1.0 if event.get("is_recovery", False) else 0.0
     path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
     direct_path = ROOT / "labels/direct_annotation_manifest.json"
@@ -536,11 +720,16 @@ def write_readme() -> None:
   （`52.67–54.40s`）已修正为 0；后续正常搬运/推送仍为 1。
 - Episode 5 的人工布置（`0.00–6.50s`）不作为正确机器人示范；`9.13–10.43s`
   已按三相机与夹爪轨迹确认为空抓。`10.43s` 起的重新下探是正确修复，恢复为 1。
+- Episode 6 的第一次下探（`21.45–22.65s`）没有取得包裹，标为 0；随后重新定位、
+  补抓和有效推送（`22.65–26.00s`）是正确恢复，标为 1。
+- Episode 7 的 `29.17–30.10s` 与 Episode 9 的 `37.47–38.50s` 中，右手没有建立
+  有效接触，包裹靠斜面自行滑落，标为 0；之后新的正确单件周期恢复为 1。
+- Episode 8 已逐次检查十次抓取和对应右手接触，未发现空抓、掉包、多件抓取或漏推，全部为 1。
 
 训练直接读取 `data/chunk-000/file-*.parquet` 中的 `advantage`。所有训练分数严格属于 `{0, 1}`。
 
 `labels/frame_labels.parquet` 是按 `(episode_index, frame_index)` 连接的完整旁路标签；
-`review/annotated_videos/` 是六条三相机二值标注视频。
+`review/annotated_videos/` 是十条三相机二值标注视频。
 
 ## CVT 兼容训练输出
 
@@ -641,7 +830,7 @@ def generate_review_videos(sidecar: pa.Table, manifest: dict) -> None:
     output.mkdir(parents=True, exist_ok=True)
     all_rows = sidecar.to_pylist()
     with tempfile.TemporaryDirectory(prefix="recap_binary_ass_") as temp_dir:
-        for episode in range(6):
+        for episode in sorted(int(key) for key in manifest["episodes"]):
             rows = [row for row in all_rows if int(row["episode_index"]) == episode]
             rows.sort(key=lambda row: int(row["frame_index"]))
             source_id = manifest["episodes"][str(episode)]["source_episode_id"]
@@ -732,9 +921,12 @@ def verify(tables: list[pa.Table], sidecar: pa.Table) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--render-videos", action="store_true", help="render six annotated review videos")
+    parser.add_argument("--source-root", type=Path, help="optional complete 10-episode CVT dataset")
+    parser.add_argument("--render-videos", action="store_true", help="render all annotated review videos")
     args = parser.parse_args()
 
+    if args.source_root:
+        import_missing_episodes(args.source_root.resolve())
     tables = rewrite_training_parquets()
     sidecar = rewrite_frame_sidecar()
     rewrite_events_csv()
